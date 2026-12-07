@@ -44,6 +44,7 @@ import org.wxyc.wxycapp.ui.theme.BlueButton
 import org.wxyc.wxycapp.ui.theme.GreenButton
 import org.wxyc.wxycapp.ui.theme.RedButton
 import org.wxyc.wxycapp.ui.theme.WXYCTheme
+import org.wxyc.wxycapp.ui.theme.YellowButton
 import org.wxyc.wxycapp.util.launchIntentSafely
 
 @Composable
@@ -130,6 +131,21 @@ fun InfoScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(text = "Send us feedback on the app", color = Color.White)
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            Button(
+                onClick = {
+                    val donateIntent = Intent(Intent.ACTION_VIEW).apply {
+                        data = Uri.parse("https://wxyc.org/donate")
+                    }
+                    launchIntentSafely(context, donateIntent, "No browser app found")
+                },
+                colors = ButtonDefaults.buttonColors(containerColor = YellowButton),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(text = "Donate", color = Color.Black)
             }
         }
     }
